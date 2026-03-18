@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f43f7a;
+    --blush: #ffd6e7;
+    --petal: #ffe4f0;
+    --gold: #f5c842;
+    --cream: #fff9f5;
+    --deep: #3a0a1e;
+    --soft: #8b3058;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='24'%3E🌸%3C/text%3E%3C/svg%3E") 16 16, auto;
+  }
+
+  /* ── PETALS FALLING ── */
+  .petals-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -60px;
+    font-size: 1.4rem;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #ffeef6 0%, #fff3ea 50%, #fce8f3 100%);
+    overflow: hidden;
+    z-index: 1;
+    padding: 60px 20px;
+  }
+
+  .big-heart {
+    font-size: clamp(5rem, 18vw, 13rem);
+    animation: heartbeat 1.4s ease-in-out infinite;
+    line-height: 1;
+    filter: drop-shadow(0 0 40px #f43f7a88);
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.15); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.08); }
+    56%      { transform: scale(1); }
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 8vw, 6rem);
+    color: var(--deep);
+    text-align: center;
+    line-height: 1.1;
+    margin-top: 24px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-style: italic;
+    color: var(--soft);
+    margin-top: 16px;
+    text-align: center;
+    max-width: 500px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .scroll-hint {
+    margin-top: 50px;
+    color: var(--rose);
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(10px); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-title span { color: var(--rose); }
+
+  /* ── PHOTO GRID ── */
+  .grid-section { background: var(--petal); }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .photo-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 30px #f43f7a22;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+  }
+  .photo-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 20px 50px #f43f7a44;
+  }
+  .photo-card img {
+    width: 100%; aspect-ratio: 1/1; object-fit: cover;
+    display: block;
+  }
+  .photo-card .caption {
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--soft);
+    text-align: center;
+    font-weight: 300;
+  }
+
+  /* ── REASONS ── */
+  .reasons-section { background: white; }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .reason-card {
+    background: linear-gradient(135deg, #fff0f7, #fff8f0);
+    border: 1.5px solid #f9c9e0;
+    border-radius: 24px;
+    padding: 32px 26px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+  .reason-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px #f43f7a33;
+  }
+  .reason-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+  .reason-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--deep);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .reason-text {
+    font-size: 1rem;
+    color: #7a3055;
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ── BIG MESSAGE ── */
+  .message-section {
+    background: linear-gradient(135deg, #3a0a1e, #6b1a3a);
+    color: white;
+    text-align: center;
+  }
+  .big-message {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    font-style: italic;
+    max-width: 750px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .big-message.visible { opacity: 1; transform: translateY(0); }
+  .big-message .highlight { color: var(--gold); }
+
+  .flowers-row {
+    font-size: 2.5rem;
+    letter-spacing: 8px;
+    margin-top: 30px;
+    animation: swing 3s ease-in-out infinite;
+  }
+  @keyframes swing {
+    0%,100% { letter-spacing: 8px; }
+    50%      { letter-spacing: 16px; }
+  }
+
+  /* ── NATURE GALLERY ── */
+  .nature-section { background: var(--blush); }
+  .nature-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nature-row::-webkit-scrollbar { height: 6px; }
+  .nature-row::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+  .nature-item {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px #f43f7a22;
+    transition: transform 0.3s;
+  }
+  .nature-item:hover { transform: scale(1.03); }
+  .nature-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .nature-item p {
+    background: white;
+    padding: 12px 14px;
+    font-style: italic;
+    color: var(--soft);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  /* ── FINAL ── */
+  .final-section {
+    background: linear-gradient(160deg, #ffeef6, #fff3ea);
+    text-align: center;
+    padding-bottom: 100px;
+  }
+  .final-heart { font-size: 5rem; animation: heartbeat 1.4s ease-in-out infinite; display: inline-block; }
+  .final-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2.8rem);
+    color: var(--deep);
+    margin: 24px auto;
+    max-width: 600px;
+    font-style: italic;
+  }
+  .signature {
+    font-size: 1.1rem;
+    color: var(--rose);
+    letter-spacing: 0.15em;
+    margin-top: 20px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling petals -->
+<div class="petals-bg" id="petals"></div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="big-heart">💖</div>
+  <h1 class="hero-title">
+    Eres
+    <em>increíblemente linda</em>
+  </h1>
+  <p class="hero-sub">
+    Hay personas que iluminan el mundo con su sola presencia… y tú eres una de ellas. 🌸
+  </p>
+  <div class="scroll-hint">✦ sigue bajando ✦</div>
+</div>
+
+<!-- ── PHOTO GRID ── -->
+<section class="grid-section">
+  <h2 class="section-title">Tan linda como <span>la naturaleza</span> 🌺</h2>
+  <div class="photo-grid">
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1490750967868-88df5691cc0b?w=400&auto=format&fit=crop" alt="flores rosas">
+      <div class="caption">Tan delicada como las flores 🌸</div>
+    </div>
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1444930694458-01babf71870c?w=400&auto=format&fit=crop" alt="campo de flores">
+      <div class="caption">Llenas de color y vida 🌷</div>
+    </div>
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&auto=format&fit=crop" alt="atardecer">
+      <div class="caption">Tu sonrisa es como el amanecer 🌅</div>
+    </div>
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=400&auto=format&fit=crop" alt="nieve montaña">
+      <div class="caption">Pura como la primera nieve ❄️</div>
+    </div>
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&auto=format&fit=crop" alt="lago bosque">
+      <div class="caption">Serena y profunda como el agua 💙</div>
+    </div>
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400&auto=format&fit=crop" alt="lago espejo">
+      <div class="caption">Un reflejo de algo perfecto 🪞</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REASONS ── -->
+<section class="reasons-section">
+  <h2 class="section-title">Razones por las que eres <span>especial</span> ✨</h2>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <span class="reason-icon">🌹</span>
+      <div class="reason-title">Tu sonrisa</div>
+      <div class="reason-text">Cuando sonríes, el mundo se vuelve un lugar mucho más bonito. No lo olvides.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">✨</span>
+      <div class="reason-title">Tu luz</div>
+      <div class="reason-text">Tienes una energía que ilumina cada lugar donde estás. Eres pura magia.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">💫</span>
+      <div class="reason-title">Tu forma de ser</div>
+      <div class="reason-text">No es solo lo que se ve por fuera — tu esencia es lo más hermoso de todo.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🌸</span>
+      <div class="reason-title">Tu corazón</div>
+      <div class="reason-text">Un corazón tan grande y lleno de bondad hace que seas aún más linda por dentro.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🦋</span>
+      <div class="reason-title">Tu presencia</div>
+      <div class="reason-text">Cuando entras a un lugar, todo cambia. Tú haces que todo sea mejor.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">💖</span>
+      <div class="reason-title">Simplemente tú</div>
+      <div class="reason-text">No necesitas cambiar nada. Eres perfecta exactamente como eres. Siempre.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BIG MESSAGE ── -->
+<section class="message-section">
+  <p class="big-message" id="bigMsg">
+    "Eres de esas personas que aparecen en la vida y la hacen 
+    <span class="highlight">completamente diferente</span>…  
+    más brillante, más feliz, más especial."
+  </p>
+  <div class="flowers-row">🌺 🌸 🌼 🌻 🌹</div>
+</section>
+
+<!-- ── NATURE GALLERY ── -->
+<section class="nature-section">
+  <h2 class="section-title">Imágenes tan <span>bonitas</span> como tú 🌷</h2>
+  <div class="nature-row">
+    <div class="nature-item">
+      <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=400&auto=format&fit=crop" alt="flores silvestres">
+      <p>Flores silvestres 🌼</p>
+    </div>
+    <div class="nature-item">
+      <img src="https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=400&auto=format&fit=crop" alt="mariposa">
+      <p>Libre como una mariposa 🦋</p>
+    </div>
+    <div class="nature-item">
+      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&auto=format&fit=crop" alt="rosas rojas">
+      <p>Rosas para ti 🌹</p>
+    </div>
+    <div class="nature-item">
+      <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400&auto=format&fit=crop" alt="árbol florecido">
+      <p>En flor, como tú 🌸</p>
+    </div>
+    <div class="nature-item">
+      <img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?w=400&auto=format&fit=crop" alt="lago azul">
+      <p>Azul profundo 💙</p>
+    </div>
+    <div class="nature-item">
+      <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=400&auto=format&fit=crop" alt="montaña verde">
+      <p>Tan grande como el cielo ☁️</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL ── -->
+<section class="final-section">
+  <div class="final-heart">💝</div>
+  <p class="final-text">
+    "No olvides nunca lo linda, especial y valiosa que eres."
+  </p>
+  <p class="signature">✦ escrito con mucho cariño, solo para ti ✦</p>
+  <div style="margin-top: 40px; font-size: 3rem; animation: swing 3s ease-in-out infinite;">
+    🌸 💖 🌺 💕 🌷
+  </div>
+</section>
+
+<script>
+  // ── Generate falling petals
+  const emojis = ['🌸','🌺','🌼','💖','🌹','💕','✨','🦋','🌷'];
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    container.appendChild(p);
+  }
+
+  // ── Reveal big message on scroll
+  const msg = document.getElementById('bigMsg');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) msg.classList.add('visible'); });
+  }, { threshold: 0.3 });
+  observer.observe(msg);
+</script>
+</body>
+</html>
